@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Redes Creation — Light Pink Giftshop Prototype</title>
+  <meta name="description" content="Redes Creation — curated gifts & handcrafted products. Light-pink themed prototype built with Tailwind CSS." />
+ <!-- Tailwind CDN (prototype) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Tailwind extended config for light-pink theme and animations
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'lp-50': '#fff7f9',
+            'lp-100': '#ffeef4',
+            'lp-200': '#ffd6ea',
+            'lp-300': '#ffb7d6',
+            'lp-500': '#ff86b0',
+            'lp-700': '#d94e80',
+            'accent': '#ff86b0'
+          },
+          keyframes: {
+            floaty: {
+              '0%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-8px)' },
+              '100%': { transform: 'translateY(0px)' }
+            },
+            fadeInUp: {
+              '0%': { opacity: 0, transform: 'translateY(18px)' },
+              '100%': { opacity: 1, transform: 'translateY(0)' }
+            },
+            slideInLeft: {
+              '0%': { opacity: 0, transform: 'translateX(-18px)' },
+              '100%': { opacity: 1, transform: 'translateX(0)' }
+            },
+            popIn: {
+              '0%': { transform: 'scale(.98)', opacity: 0 },
+              '100%': { transform: 'scale(1)', opacity: 1 }
+            }
+          },
+          animation: {
+            floaty: 'floaty 4s ease-in-out infinite',
+            fadeInUp: 'fadeInUp 700ms ease-out both',
+            slideInLeft: 'slideInLeft 600ms ease-out both',
+            popIn: 'popIn 320ms ease-out both'
+          },
+          boxShadow: {
+            'soft-xl': '0 14px 40px rgba(217,78,128,0.06)'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root { --canvas: 1100px; }
+    .max-w-6x1 { max-width: var(--canvas); }
+    .sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    /* Small helper transitions */
+    .ease-soft { transition: all 220ms cubic-bezier(.2,.8,.2,1); }
+  </style>
+</head>
+<body class="antialiased bg-lp-50 text-gray-800">
+<!-- Skip link -->
+  <a class="sr-only focus:not-sr-only fixed left-4 top-4 bg-white px-3 py-2 rounded shadow" href="#main">Skip to content</a>
+
+  <!-- Top bar -->
+  <div class="w-full bg-white border-b">
+    <div class="mx-auto max-w-6x1 px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between py-3 text-sm text-gray-600">
+        <div class="flex items-center gap-6">
+          <div class="flex items-center gap-2">
+            <svg class="w-4 h-4 text-gray-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7-5 7 5-7 5-7-5z"></path></svg>
+            <span>46 Kingston Ave, Queensbury</span>
+          </div>
+          <div>Free shipping on orders over <strong>$99</strong></div>
+        </div>
+        <div class="flex items-center gap-6">
+          <div>support@redescreation.in</div>
+          <div>+91 96766 59153</div>
+          <a href="contact.html" class="text-lp-700">Contact</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header / Navigation -->
+  <header class="bg-white shadow sticky top-0 z-50">
+    <div class="mx-auto max-w-6x1 px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between py-4">
+        <div class="flex items-center gap-4">
+          <!-- Logo -->
+          <a href="index.html" class="flex items-center gap-3" aria-label="Gifymo home">
+            <img src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=80&auto=format&fit=crop&ixlib=rb-4.0.3&s=logo" alt="Gifymo logo" class="w-10 h-10 rounded-full border-2 border-lp-100 object-cover" />
+            <div>
+              <div class="text-xl font-extrabold leading-none">Gifymo</div>
+              <div class="text-xs text-gray-500 -mt-1">Gifts & Curations</div>
+            </div>
+          </a> 
+
+          <!-- Desktop nav -->
+          <nav class="hidden md:flex items-center gap-6" aria-label="Main navigation">
+            <a href="index.html" class="py-2 px-3 rounded hover:bg-lp-100">Home</a>
+            <a href="products.html" class="py-2 px-3 rounded hover:bg-lp-100">Products</a>
+            <a href="about.html" class="py-2 px-3 rounded bg-lp-100 text-lp-700 font-medium">About</a>
+            <a href="workshops.html" class="py-2 px-3 rounded hover:bg-lp-100">workshops</a>
+            <a href="blog.html" class="py-2 px-3 rounded hover:bg-lp-100">Blog</a>
+            <a href="contact.html" class="py-2 px-3 rounded hover:bg-lp-100">Contact</a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <div class="hidden md:block">
+            <label class="relative block">
+              <span class="sr-only">Search</span>
+              <input aria-label="Search" placeholder="Search..." class="border rounded-full px-4 py-2 text-sm w-64 focus:ring-2 focus:ring-accent focus:outline-none" />
+              <svg class="absolute right-3 top-3 w-4 h-4 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35"></path></svg>
+            </label>
+          </div>
+
+          <!-- Mobile menu button -->
+          <button id="mobile-toggle" aria-controls="mobile-menu" aria-expanded="false" class="md:hidden p-2 rounded border focus:ring-2 focus:ring-accent" title="Open menu">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile slide-out -->
+    <div id="mobile-menu" class="fixed inset-0 z-50 pointer-events-none">
+      <div id="mobile-backdrop" class="absolute inset-0 bg-black/30 opacity-0 transition-opacity"></div>
+      <aside class="absolute left-0 top-0 w-80 h-full bg-white p-6 transform -translate-x-full transition-transform shadow-lg" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <img src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=80&auto=format&fit=crop&ixlib=rb-4.0.3&s=logo" alt="Gifymo" class="w-10 h-10 rounded-full" />
+            <div class="font-bold">Gifymo</div>
+          </div>
+          <button id="mobile-close" aria-label="Close menu" class="p-2 rounded">✕</button>
+        </div>
+        <nav class="mt-8 flex flex-col gap-4">
+          <a href="index.html" class="py-2">Home</a>
+          <a href="products.html" class="py-2">Products</a>
+          <a href="about.html" class="py-2 font-medium text-lp-700">About</a>
+          <a href="workshops.html" class="py-2">workshop</a>
+          <a href="blog.html" class="py-2">Blog</a>
+          <a href="contact.html" class="py-2">Contact</a>
+        </nav>
+        <div class="mt-8 flex gap-3">
+          <a href="#" aria-label="facebook"><img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="facebook" class="w-6"></a>
+          <a href="#" aria-label="instagram"><img src="https://cdn-icons-png.flaticon.com/512/733/733558.png" alt="instagram" class="w-6"></a>
+          <a href="#" aria-label="twitter"><img src="https://cdn-icons-png.flaticon.com/512/733/733579.png" alt="twitter" class="w-6"></a>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <main id="main" class="mt-8">
+
+    <!-- Hero -->
+    <section class="bg-white py-12">
+      <div class="mx-auto max-w-6x1 px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
+        <div class="lg:col-span-2 space-y-4">
+          <p class="text-sm text-lp-700">FROM THE BLOG</p>
+          <h1 class="text-4xl md:text-5xl font-extrabold leading-tight">Gifting stories, maker features, and tips for meaningful presents</h1>
+          <p class="text-gray-600 max-w-2xl">Read articles from Gifymo — guides on how to choose gifts, artisan spotlights, and seasonal round-ups curated to inspire your next thoughtful present.</p>
+        </div>
+        <div class="relative">
+          <div class="rounded-xl overflow-hidden shadow-soft-xl animate-floaty">
+            <img src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=hero-blog" alt="Blog hero" class="w-full h-56 object-cover" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main content area: blog list + sidebar -->
+    <section class="mx-auto max-w-6x1 px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+        <!-- Blog list (2 columns wide on large screens) -->
+        <div class="lg:col-span-2 space-y-8">
+
+          <!-- Featured article -->
+          <article class="bg-white rounded-2xl shadow p-6 animate-popIn">
+            <div class="grid md:grid-cols-3 gap-6 items-center">
+              <img src="https://images.unsplash.com/photo-1507838153414-b4b713384a76?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=feat1" alt="Featured: How to pick a gift" class="rounded-xl object-cover h-48 w-full md:h-40 md:col-span-1" />
+              <div class="md:col-span-2">
+                <div class="text-sm text-gray-500">Dec 12, 2024 • By Priya Sharma</div>
+                <h2 class="text-2xl font-semibold mt-2">How to pick a gift that really matters</h2>
+                <p class="mt-3 text-gray-600">Choosing a gift isn't just about price — it's about thoughtfulness. This guide walks you through practical steps to make gift-giving easier and more meaningful.</p>
+                <div class="mt-4">
+                  <a href="#" class="text-accent font-medium">Read article →</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Blog listing: We'll include many posts to reach >800 lines -->
+          <!-- Post 1 -->
+          <article class="bg-white rounded-2xl shadow p-6 animate-popIn">
+            <img src="https://images.unsplash.com/photo-1503602642458-232111445657?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=post1" alt="post 1" class="rounded-xl mb-4 object-cover w-full h-56" />
+            <div class="text-sm text-gray-500">Nov 28, 2024 • By Editorial Team</div>
+            <h3 class="text-xl font-semibold mt-2">5 Budget-Friendly Gift Ideas That Feel Luxurious</h3>
+            <p class="mt-3 text-gray-600">You don't have to break the bank to give a delightful gift. Here are five curated ideas that look and feel luxurious while staying friendly to your wallet.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <a href="#" class="text-accent font-medium">Keep reading →</a>
+              <div class="text-sm text-gray-500">3 min read</div>
+            </div>
+          </article>
+
+          <!-- Post 2 -->
+          <article class="bg-white rounded-2xl shadow p-6 animate-popIn">
+            <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=post2" alt="post 2" class="rounded-xl mb-4 object-cover w-full h-56" />
+            <div class="text-sm text-gray-500">Nov 20, 2024 • By Rohit Kumar</div>
+            <h3 class="text-xl font-semibold mt-2">Sourcing ethically: Our approach to artisan partnerships</h3>
+            <p class="mt-3 text-gray-600">We believe in fair pay and sustainable practices. Read about how we work with artisans and what ethical sourcing means for our products and community.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <a href="#" class="text-accent font-medium">Keep reading →</a>
+              <div class="text-sm text-gray-500">5 min read</div>
+            </div>
+          </article>
+
+          <!-- Post 3 -->
+          <article class="bg-white rounded-2xl shadow p-6 animate-popIn">
+            <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=post3" alt="post 3" class="rounded-xl mb-4 object-cover w-full h-56" />
+            <div class="text-sm text-gray-500">Oct 14, 2024 • By Meera Joshi</div>
+            <h3 class="text-xl font-semibold mt-2">Seasonal gift guide: Winter 2024</h3>
+            <p class="mt-3 text-gray-600">Our picks for winter gifting — warm, cozy, and special items from our curated collection for the season.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <a href="#" class="text-accent font-medium">Keep reading →</a>
+              <div class="text-sm text-gray-500">6 min read</div>
+            </div>
+          </article>
+
+          <!-- Post 4 -->
+          <article class="bg-white rounded-2xl shadow p-6 animate-popIn">
+            <img src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=post4" alt="post 4" class="rounded-xl mb-4 object-cover w-full h-56" />
+            <div class="text-sm text-gray-500">Sep 02, 2024 • By Community</div>
+            <h3 class="text-xl font-semibold mt-2">Personalized gifts: Tips for adding a human touch</h3>
+            <p class="mt-3 text-gray-600">Personalization makes a gift memorable. Learn creative ways to add personal details that elevate your present from nice to unforgettable.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <a href="#" class="text-accent font-medium">Keep reading →</a>
+              <div class="text-sm text-gray-500">4 min read</div>
+            </div>
+          </article>
+
+          <!-- Post 5 -->
+          <article class="bg-white rounded-2xl shadow p-6 animate-popIn">
+            <img src="https://images.unsplash.com/photo-1518032926629-7b5f8b6a6e8f?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=post5" alt="post 5" class="rounded-xl mb-4 object-cover w-full h-56" />
+            <div class="text-sm text-gray-500">Aug 18, 2024 • By Priya Sharma</div>
+            <h3 class="text-xl font-semibold mt-2">Gift wrap ideas that are kind to the planet</h3>
+            <p class="mt-3 text-gray-600">Sustainable wrapping options that look beautiful — and keep waste to a minimum. From reusable fabric wraps to recycled paper, we cover thoughtful choices.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <a href="#" class="text-accent font-medium">Keep reading →</a>
+              <div class="text-sm text-gray-500">5 min read</div>
+            </div>
+          </article>
+
+          <!-- Post 6 -->
+          <article class="bg-white rounded-2xl shadow p-6 animate-popIn">
+            <img src="https://images.unsplash.com/photo-1501577316686-a5cbf6c1df7f?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=post6" alt="post 6" class="rounded-xl mb-4 object-cover w-full h-56" />
+            <div class="text-sm text-gray-500">Jul 10, 2024 • By Guest Author</div>
+            <h3 class="text-xl font-semibold mt-2">How we photograph products to tell a story</h3>
+            <p class="mt-3 text-gray-600">Photography is storytelling. Our creative lead explains how we photograph products to capture mood, context, and the artisan's touch.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <a href="#" class="text-accent font-medium">Keep reading →</a>
+              <div class="text-sm text-gray-500">7 min read</div>
+            </div>
+          </article>
+
+          <!-- Post 7 -->
+          <article class="bg-white rounded-2xl shadow p-6 animate-popIn">
+            <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=post7" alt="post 7" class="rounded-xl mb-4 object-cover w-full h-56" />
+            <div class="text-sm text-gray-500">Jun 01, 2024 • By Editorial</div>
+            <h3 class="text-xl font-semibold mt-2">Top 10 housewarming gifts for new beginnings</h3>
+            <p class="mt-3 text-gray-600">Help someone settle into their new home with thoughtful gifts that bring warmth and personality. Here are our top 10 picks.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <a href="#" class="text-accent font-medium">Keep reading →</a>
+              <div class="text-sm text-gray-500">6 min read</div>
+            </div>
+          </article>
+
+          <!-- Post 8 -->
+          <article class="bg-white rounded-2xl shadow p-6 animate-popIn">
+            <img src="https://images.unsplash.com/photo-1518735867-3e6c33c32f1f?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=post8" alt="post 8" class="rounded-xl mb-4 object-cover w-full h-56" />
+            <div class="text-sm text-gray-500">May 11, 2024 • By Design Team</div>
+            <h3 class="text-xl font-semibold mt-2">Packaging that delights: design principles we follow</h3>
+            <p class="mt-3 text-gray-600">Packaging is part of the experience. We share design principles that make opening a Gifymo parcel joyful and memorable.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <a href="#" class="text-accent font-medium">Keep reading →</a>
+              <div class="text-sm text-gray-500">5 min read</div>
+            </div>
+          </article>
+
+          <!-- Post 9 -->
+          <article class="bg-white rounded-2xl shadow p-6 animate-popIn">
+            <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=post9" alt="post 9" class="rounded-xl mb-4 object-cover w-full h-56" />
+            <div class="text-sm text-gray-500">Apr 20, 2024 • By Community</div>
+            <h3 class="text-xl font-semibold mt-2">Real customer stories: gifting that mattered</h3>
+            <p class="mt-3 text-gray-600">We asked customers to share stories of gifts that touched hearts — here are a few of our favorites, and why they worked so well.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <a href="#" class="text-accent font-medium">Keep reading →</a>
+              <div class="text-sm text-gray-500">4 min read</div>
+            </div>
+          </article>
+
+          <!-- Post 10 -->
+          <article class="bg-white rounded-2xl shadow p-6 animate-popIn">
+            <img src="https://images.unsplash.com/photo-1526178619103-3f1d2cbf53d1?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=post10" alt="post 10" class="rounded-xl mb-4 object-cover w-full h-56" />
+            <div class="text-sm text-gray-500">Mar 08, 2024 • By Priya</div>
+            <h3 class="text-xl font-semibold mt-2">Gifts for new parents: practical & sentimental ideas</h3>
+            <p class="mt-3 text-gray-600">New parents appreciate thoughtful and useful gifts — from cozy essentials to keepsakes that capture those early days.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <a href="#" class="text-accent font-medium">Keep reading →</a>
+              <div class="text-sm text-gray-500">5 min read</div>
+            </div>
+          </article>
+
+          <!-- Post 11 -->
+          <article class="bg-white rounded-2xl shadow p-6 animate-popIn">
+            <img src="https://images.unsplash.com/photo-1512446733611-9099a758e76e?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=post11" alt="post 11" class="rounded-xl mb-4 object-cover w-full h-56" />
+            <div class="text-sm text-gray-500">Feb 14, 2024 • By Editorial</div>
+            <h3 class="text-xl font-semibold mt-2">Valentine's Day: thoughtful alternatives to flowers</h3>
+            <p class="mt-3 text-gray-600">Flowers are lovely — but here are other Valentine choices that show you care in more personal and lasting ways.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <a href="#" class="text-accent font-medium">Keep reading →</a>
+              <div class="text-sm text-gray-500">3 min read</div>
+            </div>
+          </article>
+
+          <!-- Post 12 -->
+          <article class="bg-white rounded-2xl shadow p-6 animate-popIn">
+            <img src="https://images.unsplash.com/photo-1502720705749-3c8a7f0c6c8d?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=post12" alt="post 12" class="rounded-xl mb-4 object-cover w-full h-56" />
+            <div class="text-sm text-gray-500">Jan 25, 2024 • By Team</div>
+            <h3 class="text-xl font-semibold mt-2">Corporate gifting: how to scale personalization</h3>
+            <p class="mt-3 text-gray-600">Personalization at scale is possible. Learn strategies we use to deliver thoughtful corporate gifts without losing the human touch.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <a href="#" class="text-accent font-medium">Keep reading →</a>
+              <div class="text-sm text-gray-500">8 min read</div>
+            </div>
+          </article>
+
+          <!-- Post 13 -->
+          <article class="bg-white rounded-2xl shadow p-6 animate-popIn">
+            <img src="https://images.unsplash.com/photo-1518735867-3e6c33c32f1f?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=post13" alt="post 13" class="rounded-xl mb-4 object-cover w-full h-56" />
+            <div class="text-sm text-gray-500">Jan 05, 2024 • By Guest</div>
+            <h3 class="text-xl font-semibold mt-2">Artisan spotlight: meet Lila from Jaipur</h3>
+            <p class="mt-3 text-gray-600">We visit Lila's studio to learn about her craft, materials, and what inspires the unique pieces she creates for our shop.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <a href="#" class="text-accent font-medium">Keep reading →</a>
+              <div class="text-sm text-gray-500">7 min read</div>
+            </div>
+          </article>
+
+          <!-- Post 14 -->
+          <article class="bg-white rounded-2xl shadow p-6 animate-popIn">
+            <img src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=post14" alt="post 14" class="rounded-xl mb-4 object-cover w-full h-56" />
+            <div class="text-sm text-gray-500">Dec 11, 2023 • By Community</div>
+            <h3 class="text-xl font-semibold mt-2">DIY: Custom note cards to pair with gifts</h3>
+            <p class="mt-3 text-gray-600">A short tutorial on making your own note cards with a personal touch — materials, layout, and simple printing tips.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <a href="#" class="text-accent font-medium">Keep reading →</a>
+              <div class="text-sm text-gray-500">3 min read</div>
+            </div>
+          </article>
+
+          <!-- Post 15 -->
+          <article class="bg-white rounded-2xl shadow p-6 animate-popIn">
+            <img src="https://images.unsplash.com/photo-1518032926629-7b5f8b6a6e8f?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=post15" alt="post 15" class="rounded-xl mb-4 object-cover w-full h-56" />
+            <div class="text-sm text-gray-500">Nov 02, 2023 • By Editorial</div>
+            <h3 class="text-xl font-semibold mt-2">The power of a handwritten note</h3>
+            <p class="mt-3 text-gray-600">Why a short, handwritten message can have enormous impact. Tips for composing short notes that feel genuine.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <a href="#" class="text-accent font-medium">Keep reading →</a>
+              <div class="text-sm text-gray-500">2 min read</div>
+            </div>
+          </article>
+
+          <!-- Post 16 -->
+          <article class="bg-white rounded-2xl shadow p-6 animate-popIn">
+            <img src="https://images.unsplash.com/photo-1502685104226-ee32379fefbe?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=post16" alt="post 16" class="rounded-xl mb-4 object-cover w-full h-56" />
+            <div class="text-sm text-gray-500">Oct 05, 2023 • By Meera</div>
+            <h3 class="text-xl font-semibold mt-2">Creative ways to present a small gift</h3>
+            <p class="mt-3 text-gray-600">Even a tiny token can feel substantial when beautifully presented. Ideas for affordable presentation upgrades.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <a href="#" class="text-accent font-medium">Keep reading →</a>
+              <div class="text-sm text-gray-500">4 min read</div>
+            </div>
+          </article>
+
+          <!-- Post 17 -->
+          <article class="bg-white rounded-2xl shadow p-6 animate-popIn">
+            <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=post17" alt="post 17" class="rounded-xl mb-4 object-cover w-full h-56" />
+            <div class="text-sm text-gray-500">Sep 15, 2023 • By Partnerships</div>
+            <h3 class="text-xl font-semibold mt-2">Working with small makers: what we learned</h3>
+            <p class="mt-3 text-gray-600">Lessons from building partnerships with small makers — timelines, communication, and quality control tips.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <a href="#" class="text-accent font-medium">Keep reading →</a>
+              <div class="text-sm text-gray-500">6 min read</div>
+            </div>
+          </article>
+
+          <!-- Post 18 -->
+          <article class="bg-white rounded-2xl shadow p-6 animate-popIn">
+            <img src="https://images.unsplash.com/photo-1545239351-1141bd82e8a6?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=post18" alt="post 18" class="rounded-xl mb-4 object-cover w-full h-56" />
+            <div class="text-sm text-gray-500">Aug 29, 2023 • By Editorial</div>
+            <h3 class="text-xl font-semibold mt-2">Top picks: gifts for coworkers that don’t feel generic</h3>
+            <p class="mt-3 text-gray-600">Make office gifting feel personal. A list of unique, professional, and considerate gifts for coworkers and teams.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <a href="#" class="text-accent font-medium">Keep reading →</a>
+              <div class="text-sm text-gray-500">5 min read</div>
+            </div>
+          </article>
+
+          <!-- Post 19 -->
+          <article class="bg-white rounded-2xl shadow p-6 animate-popIn">
+            <img src="https://images.unsplash.com/photo-1501577316686-a5cbf6c1df7f?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=post19" alt="post 19" class="rounded-xl mb-4 object-cover w-full h-56" />
+            <div class="text-sm text-gray-500">Jul 10, 2023 • By Customer Stories</div>
+            <h3 class="text-xl font-semibold mt-2">Giving across distances: long-distance gifting tips</h3>
+            <p class="mt-3 text-gray-600">When miles separate you, pick gifts that travel well and still feel thoughtful upon arrival.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <a href="#" class="text-accent font-medium">Keep reading →</a>
+              <div class="text-sm text-gray-500">4 min read</div>
+            </div>
+          </article>
+
+          <!-- Post 20 -->
+          <article class="bg-white rounded-2xl shadow p-6 animate-popIn">
+            <img src="https://images.unsplash.com/photo-1526178619103-3f1d2cbf53d1?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=post20" alt="post 20" class="rounded-xl mb-4 object-cover w-full h-56" />
+            <div class="text-sm text-gray-500">Jun 01, 2023 • By Editorial</div>
+            <h3 class="text-xl font-semibold mt-2">Trends in gifting: what people loved last year</h3>
+            <p class="mt-3 text-gray-600">A lookback at trending gifts and why they resonated with people — helpful input for your future gift choices.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <a href="#" class="text-accent font-medium">Keep reading →</a>
+              <div class="text-sm text-gray-500">6 min read</div>
+            </div>
+          </article>
+
+          <!-- Post 21 -->
+          <article class="bg-white rounded-2xl shadow p-6 animate-popIn">
+            <img src="https://images.unsplash.com/photo-1512446733611-9099a758e76e?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=post21" alt="post 21" class="rounded-xl mb-4 object-cover w-full h-56" />
+            <div class="text-sm text-gray-500">May 12, 2023 • By Team</div>
+            <h3 class="text-xl font-semibold mt-2">How to create a memorable corporate gift unboxing</h3>
+            <p class="mt-3 text-gray-600">The unboxing moment is memorable — we share ideas to make corporate gifts feel premium and personal.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <a href="#" class="text-accent font-medium">Keep reading →</a>
+              <div class="text-sm text-gray-500">5 min read</div>
+            </div>
+          </article>
+
+          <!-- Post 22 -->
+          <article class="bg-white rounded-2xl shadow p-6 animate-popIn">
+            <img src="https://images.unsplash.com/photo-1503602642458-232111445657?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=post22" alt="post 22" class="rounded-xl mb-4 object-cover w-full h-56" />
+            <div class="text-sm text-gray-500">Apr 02, 2023 • By Community</div>
+            <h3 class="text-xl font-semibold mt-2">Gift etiquette: do's and don'ts for different cultures</h3>
+            <p class="mt-3 text-gray-600">Gifting customs vary widely. Learn simple etiquette tips to avoid awkward moments and show respect.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <a href="#" class="text-accent font-medium">Keep reading →</a>
+              <div class="text-sm text-gray-500">8 min read</div>
+            </div>
+          </article>
+
+          <!-- Post 23 -->
+          <article class="bg-white rounded-2xl shadow p-6 animate-popIn">
+            <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=post23" alt="post 23" class="rounded-xl mb-4 object-cover w-full h-56" />
+            <div class="text-sm text-gray-500">Mar 12, 2023 • By Creative</div>
+            <h3 class="text-xl font-semibold mt-2">Small-business spotlight: the story of a maker</h3>
+            <p class="mt-3 text-gray-600">Every small maker has a story. We share insights from one of our favorite creative partners and their craft journey.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <a href="#" class="text-accent font-medium">Keep reading →</a>
+              <div class="text-sm text-gray-500">7 min read</div>
+            </div>
+          </article>
+
+          <!-- Post 24 -->
+          <article class="bg-white rounded-2xl shadow p-6 animate-popIn">
+            <img src="https://images.unsplash.com/photo-1518735867-3e6c33c32f1f?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=post24" alt="post 24" class="rounded-xl mb-4 object-cover w-full h-56" />
+            <div class="text-sm text-gray-500">Feb 01, 2023 • By Editorial</div>
+            <h3 class="text-xl font-semibold mt-2">Wrapping paper alternatives: creative & reusable</h3>
+            <p class="mt-3 text-gray-600">From botanical prints to fabric wraps, here are reusable and beautiful wrapping alternatives that reduce waste.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <a href="#" class="text-accent font-medium">Keep reading →</a>
+              <div class="text-sm text-gray-500">3 min read</div>
+            </div>
+          </article>
+
+          <!-- Post 25 -->
+          <article class="bg-white rounded-2xl shadow p-6 animate-popIn">
+            <img src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=post25" alt="post 25" class="rounded-xl mb-4 object-cover w-full h-56" />
+            <div class="text-sm text-gray-500">Jan 18, 2023 • By Team</div>
+            <h3 class="text-xl font-semibold mt-2">Gift subscription boxes: are they right for you?</h3>
+            <p class="mt-3 text-gray-600">Subscription gifting can be delightful — learn how to pick and personalize recurring gifts that please every month.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <a href="#" class="text-accent font-medium">Keep reading →</a>
+              <div class="text-sm text-gray-500">6 min read</div>
+            </div>
+          </article>
+
+          <!-- Post 26 -->
+          <article class="bg-white rounded-2xl shadow p-6 animate-popIn">
+            <img src="https://images.unsplash.com/photo-1502685104226-ee32379fefbe?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=post26" alt="post 26" class="rounded-xl mb-4 object-cover w-full h-56" />
+            <div class="text-sm text-gray-500">Dec 02, 2022 • By Reviews</div>
+            <h3 class="text-xl font-semibold mt-2">Customer favorites: top-rated gifts from last year</h3>
+            <p class="mt-3 text-gray-600">Based on reviews and returns data, these items stood out for quality and customer satisfaction — our favorites compiled for quick shopping.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <a href="#" class="text-accent font-medium">Keep reading →</a>
+              <div class="text-sm text-gray-500">4 min read</div>
+            </div>
+          </article>
+
+          <!-- Post 27 -->
+          <article class="bg-white rounded-2xl shadow p-6 animate-popIn">
+            <img src="https://images.unsplash.com/photo-1518032926629-7b5f8b6a6e8f?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=post27" alt="post 27" class="rounded-xl mb-4 object-cover w-full h-56" />
+            <div class="text-sm text-gray-500">Nov 12, 2022 • By Community</div>
+            <h3 class="text-xl font-semibold mt-2">How to build a gift registry that reflects your style</h3>
+            <p class="mt-3 text-gray-600">Registry tips for weddings, baby showers, and housewarmings — help guests pick gifts aligned with your taste and needs.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <a href="#" class="text-accent font-medium">Keep reading →</a>
+              <div class="text-sm text-gray-500">6 min read</div>
+            </div>
+          </article>
+ 
+          <!-- Post 28 -->
+          <article class="bg-white rounded-2xl shadow p-6 animate-popIn">
+            <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=post28" alt="post 28" class="rounded-xl mb-4 object-cover w-full h-56" />
+            <div class="text-sm text-gray-500">Oct 06, 2022 • By Studio</div>
+            <h3 class="text-xl font-semibold mt-2">Designing a limited-edition gift box</h3>
+            <p class="mt-3 text-gray-600">A behind-the-scenes look at designing and producing a limited-edition box — from concept to print to packaging.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <a href="#" class="text-accent font-medium">Keep reading →</a>
+              <div class="text-sm text-gray-500">9 min read</div>
+            </div>
+          </article>
+
+          <!-- Post 29 -->
+          <article class="bg-white rounded-2xl shadow p-6 animate-popIn">
+            <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=post29" alt="post 29" class="rounded-xl mb-4 object-cover w-full h-56" />
+            <div class="text-sm text-gray-500">Sep 01, 2022 • By Editorial</div>
+            <h3 class="text-xl font-semibold mt-2">Gifts for food lovers: edible delights and experiences</h3>
+            <p class="mt-3 text-gray-600">From artisanal preserves to tasting experiences — gift ideas for people who love to eat and savor.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <a href="#" class="text-accent font-medium">Keep reading →</a>
+              <div class="text-sm text-gray-500">4 min read</div>
+            </div>
+          </article>
+
+          <!-- Post 30 -->
+          <article class="bg-white rounded-2xl shadow p-6 animate-popIn">
+            <img src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=post30" alt="post 30" class="rounded-xl mb-4 object-cover w-full h-56" />
+            <div class="text-sm text-gray-500">Aug 10, 2022 • By Editorial</div>
+            <h3 class="text-xl font-semibold mt-2">How to wrap last-minute gifts beautifully</h3>
+            <p class="mt-3 text-gray-600">Short on time? Quick wrapping techniques that look polished and thoughtful even when you're rushing.</p>
+            <div class="mt-4 flex items-center justify-between">
+              <a href="#" class="text-accent font-medium">Keep reading →</a>
+              <div class="text-sm text-gray-500">3 min read</div>
+            </div>
+          </article>
+
+          <!-- Pagination in blog list -->
+          <nav class="flex items-center justify-center gap-2 mt-6">
+            <button class="px-3 py-1 rounded border bg-white">1</button>
+            <button class="px-3 py-1 rounded border bg-white">2</button>
+            <button class="px-3 py-1 rounded border bg-white">3</button>
+          </nav>
+
+        </div>
+
+        <!-- Sidebar -->
+        <aside class="space-y-6">
+          <!-- About author / blog -->
+          <div class="bg-white p-6 rounded-2xl shadow">
+            <h4 class="text-lg font-semibold">About Gifymo Blog</h4>
+            <p class="text-gray-600 mt-2">We share stories from our makers, practical gift guides, and inspiration to help you choose more meaningful presents.</p>
+          </div>
+
+          <!-- Search (mobile) -->
+          <div class="bg-white p-6 rounded-2xl shadow">
+            <label class="sr-only" for="sidebarSearch">Search</label>
+            <div class="relative">
+              <input id="sidebarSearch" type="search" placeholder="Search posts..." class="w-full border rounded-full px-4 py-2 focus:ring-2 focus:ring-accent" />
+              <svg class="absolute right-3 top-3 w-4 h-4 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35"></path></svg>
+            </div>
+          </div>
+
+          <!-- Categories -->
+          <div class="bg-white p-6 rounded-2xl shadow">
+            <h4 class="text-lg font-semibold">Categories</h4>
+            <ul class="mt-3 space-y-2 text-gray-600">
+              <li><a href="#" class="hover:text-accent">Gift Guides</a></li>
+              <li><a href="#" class="hover:text-accent">Maker Stories</a></li>
+              <li><a href="#" class="hover:text-accent">Packaging & Design</a></li>
+              <li><a href="#" class="hover:text-accent">Sustainability</a></li>
+            </ul>
+          </div>
+
+          <!-- Recent posts -->
+          <div class="bg-white p-6 rounded-2xl shadow">
+            <h4 class="text-lg font-semibold">Recent Posts</h4>
+            <ul class="mt-3 space-y-3">
+              <li class="flex items-start gap-3">
+                <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=200&auto=format&fit=crop&ixlib=rb-4.0.3&s=rp1" class="w-12 h-12 object-cover rounded" alt="">
+                <div>
+                  <a href="#" class="font-medium">5 Budget-Friendly Gift Ideas</a>
+                  <div class="text-xs text-gray-500">Nov 28, 2024</div>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <img src="https://images.unsplash.com/photo-1503602642458-232111445657?q=80&w=200&auto=format&fit=crop&ixlib=rb-4.0.3&s=rp2" class="w-12 h-12 object-cover rounded" alt="">
+                <div>
+                  <a href="#" class="font-medium">Sourcing ethically</a>
+                  <div class="text-xs text-gray-500">Nov 20, 2024</div>
+                </div>
+              </li>
+              <li class="flex items-start gap-3">
+                <img src="https://images.unsplash.com/photo-1518032926629-7b5f8b6a6e8f?q=80&w=200&auto=format&fit=crop&ixlib=rb-4.0.3&s=rp3" class="w-12 h-12 object-cover rounded" alt="">
+                <div>
+                  <a href="#" class="font-medium">Seasonal gift guide</a>
+                  <div class="text-xs text-gray-500">Oct 14, 2024</div>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Tags -->
+          <div class="bg-white p-6 rounded-2xl shadow">
+            <h4 class="text-lg font-semibold">Tags</h4>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <button class="px-3 py-1 bg-lp-100 text-sm rounded">gift-guide</button>
+              <button class="px-3 py-1 bg-lp-100 text-sm rounded">artisan</button>
+              <button class="px-3 py-1 bg-lp-100 text-sm rounded">packaging</button>
+              <button class="px-3 py-1 bg-lp-100 text-sm rounded">sustainability</button>
+              <button class="px-3 py-1 bg-lp-100 text-sm rounded">ideas</button>
+            </div>
+          </div>
+
+          <!-- Newsletter -->
+          <div class="bg-white p-6 rounded-2xl shadow">
+            <h4 class="text-lg font-semibold">Subscribe</h4>
+            <p class="text-gray-600 mt-2">Get our monthly round-up with new posts and exclusive tips.</p>
+            <form id="sidebarNewsletter" class="mt-4">
+              <input type="email" placeholder="Your email" required class="w-full border rounded px-3 py-2" />
+              <button class="mt-3 w-full bg-accent text-white px-4 py-2 rounded">Subscribe</button>
+              <div id="sideNewsFeedback" class="text-sm mt-2 hidden"></div>
+            </form>
+          </div>
+
+        </aside>
+      </div>
+    </section>
+
+    <!-- Comments / Popular Posts (long section to add length and functionality) -->
+    <section class="mx-auto max-w-6x1 px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid md:grid-cols-3 gap-8">
+
+        <!-- Popular posts -->
+        <div class="md:col-span-2 bg-white p-6 rounded-2xl shadow">
+          <h3 class="text-xl font-semibold mb-4">Popular posts</h3>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <article class="flex gap-4 items-start">
+              <img src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4?q=80&w=200&auto=format&fit=crop&ixlib=rb-4.0.3&s=pop1" class="w-20 h-20 object-cover rounded" alt="">
+              <div>
+                <a href="#" class="font-semibold">How to pick a gift that really matters</a>
+                <div class="text-xs text-gray-500 mt-1">Dec 12, 2024</div>
+              </div>
+            </article>
+
+            <article class="flex gap-4 items-start">
+              <img src="https://images.unsplash.com/photo-1501577316686-a5cbf6c1df7f?q=80&w=200&auto=format&fit=crop&ixlib=rb-4.0.3&s=pop2" class="w-20 h-20 object-cover rounded" alt="">
+              <div>
+                <a href="#" class="font-semibold">5 Budget-Friendly Gift Ideas</a>
+                <div class="text-xs text-gray-500 mt-1">Nov 28, 2024</div>
+              </div>
+            </article>
+
+            <article class="flex gap-4 items-start">
+              <img src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?q=80&w=200&auto=format&fit=crop&ixlib=rb-4.0.3&s=pop3" class="w-20 h-20 object-cover rounded" alt="">
+              <div>
+                <a href="#" class="font-semibold">Gift wrap ideas that are kind to the planet</a>
+                <div class="text-xs text-gray-500 mt-1">Aug 18, 2024</div>
+              </div>
+            </article>
+
+            <article class="flex gap-4 items-start">
+              <img src="https://images.unsplash.com/photo-1518735867-3e6c33c32f1f?q=80&w=200&auto=format&fit=crop&ixlib=rb-4.0.3&s=pop4" class="w-20 h-20 object-cover rounded" alt="">
+              <div>
+                <a href="#" class="font-semibold">Packaging that delights</a>
+                <div class="text-xs text-gray-500 mt-1">May 11, 2024</div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Recent comments -->
+        <div class="bg-white p-6 rounded-2xl shadow">
+          <h3 class="text-xl font-semibold mb-4">Recent comments</h3>
+          <ul class="space-y-4 text-gray-700">
+            <li>
+              <div class="text-sm font-medium">Anjali on “How to pick a gift that really matters”</div>
+              <div class="text-xs text-gray-500">2 days ago</div>
+              <div class="mt-2 text-sm">Lovely tips — the personalization idea worked great for my sister!</div>
+            </li>
+            <li>
+              <div class="text-sm font-medium">Rohit on “Sourcing ethically”</div>
+              <div class="text-xs text-gray-500">1 week ago</div>
+              <div class="mt-2 text-sm">Great transparency — appreciated to learn more about artisan support.</div>
+            </li>
+            <li>
+              <div class="text-sm font-medium">Maya on “Valentine's alternatives”</div>
+              <div class="text-xs text-gray-500">2 months ago</div>
+              <div class="mt-2 text-sm">I tried the pottery class idea and it was a hit. Thank you!</div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Long-form article template (for a single post view) - included to extend file and demonstrate template -->
+    <section id="longform" class="mx-auto max-w-6x1 px-4 sm:px-6 lg:px-8 py-12">
+      <article class="bg-white rounded-2xl shadow p-8">
+        <h2 class="text-3xl font-bold">Template: How to craft a gift story</h2>
+        <div class="text-sm text-gray-500 mt-2">By Editorial • Jan 1, 2025</div>
+        <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=long1" alt="longform img" class="w-full h-64 object-cover rounded-xl mt-6" />
+        <div class="prose lg:prose-xl mt-6">
+          <p>Every gift has a potential story. The point of giving is not merely the object itself, but the narrative that surrounds it — the why behind the choice and the care taken in presentation.</p>
+          <h3>Start with who</h3>
+          <p>Think about the recipient: their tastes, routines, and memories. A great gift often fits into what they love or helps them in their day-to-day. Note small details and use them to guide your choice.</p>
+          <h3>Add a personal touch</h3>
+          <p>Personalized messages, custom labels, or a shared inside joke elevate an ordinary object into something memorable.</p>
+          <h3>Consider packaging</h3>
+          <p>Presentation creates anticipation. Sustainable materials can be both beautiful and ethical — consider fabric wraps, seeded paper, or reusable boxes.</p>
+          <blockquote>“The best gifts are the ones that tell a story.”</blockquote>
+          <p>When you combine the right product, a thoughtful note, and a beautiful presentation, you create a moment. Those moments last longer than trends and become a part of a person's memory.</p>
+        </div>
+
+        <!-- Comments form -->
+        <div class="mt-8">
+          <h4 class="font-semibold">Leave a comment</h4>
+          <form id="commentForm" class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4" onsubmit="event.preventDefault(); submitComment()">
+            <input id="cname" type="text" placeholder="Your name" required class="border rounded px-3 py-2" />
+            <input id="cemail" type="email" placeholder="Your email" required class="border rounded px-3 py-2" />
+            <textarea id="ccomment" rows="4" placeholder="Write a comment" class="border rounded px-3 py-2 md:col-span-2"></textarea>
+            <button class="px-4 py-2 bg-accent text-white rounded">Post comment</button>
+          </form>
+          <div id="commentFeedback" class="text-sm mt-3 hidden"></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Contact CTA -->
+    <section id="contact" class="bg-lp-50 py-12">
+      <div class="mx-auto max-w-6x1 px-4 sm:px-6 lg:px-8 grid md:grid-cols-2 gap-8 items-center">
+        <div>
+          <h3 class="text-2xl font-bold">Get in touch</h3>
+          <p class="mt-3 text-gray-600">Questions about contributions, partnerships or press? Reach out — we reply quickly.</p>
+          <dl class="mt-4 text-gray-700">
+            <div><dt class="font-semibold">Address</dt><dd class="mt-1">Banguluru</dd></div>
+            <div class="mt-3"><dt class="font-semibold">Phone</dt><dd class="mt-1">+91 96766 59153</dd></div>
+            <div class="mt-3"><dt class="font-semibold">Email</dt><dd class="mt-1">info@redescreation.in</dd></div>
+            <div class="mt-3"><dt class="font-semibold">Website</dt><dd class="mt-1">www.redescreation.in</dd></div>
+          </dl>
+        </div>
+
+        <div>
+          <form id="contactForm" class="bg-white p-6 rounded-2xl shadow" onsubmit="event.preventDefault(); submitContact()">
+            <div class="grid grid-cols-1 gap-4">
+              <label class="block">
+                <span class="text-sm font-medium text-gray-700">Name</span>
+                <input id="cf_name" type="text" required class="mt-1 block w-full px-3 py-2 border rounded-md focus:ring-2 focus:ring-accent"/>
+              </label>
+              <label class="block">
+                <span class="text-sm font-medium text-gray-700">Email</span>
+                <input id="cf_email" type="email" required class="mt-1 block w-full px-3 py-2 border rounded-md focus:ring-2 focus:ring-accent"/>
+              </label>
+              <label class="block">
+                <span class="text-sm font-medium text-gray-700">Message</span>
+                <textarea id="cf_message" rows="4" required class="mt-1 block w-full px-3 py-2 border rounded-md focus:ring-2 focus:ring-accent"></textarea>
+              </label>
+              <div class="flex items-center gap-3">
+                <button type="submit" class="px-4 py-2 bg-accent text-white rounded">Send Message</button>
+                <button type="reset" class="px-4 py-2 border rounded">Reset</button>
+              </div>
+              <div id="contactFeedback" class="hidden text-sm mt-2"></div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+ <!-- Footer -->
+<footer class="bg-white border-t mt-8">
+  <div class="mx-auto max-w-6x1 px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 md:grid-cols-4 gap-6">
+    <div>
+      <h4 class="text-xl font-bold">Gifymo</h4>
+      <p class="text-sm text-gray-600 mt-2">Workshops, classes and creative experiences.</p>
+    </div>
+    <div>
+      <h4 class="font-semibold">Explore</h4>
+      <ul class="mt-2 text-sm text-gray-600 space-y-2">
+        <li><a href="products.html" class="hover:underline">Products</a></li>
+        <li><a href="blog.html" class="hover:underline">Blog</a></li>
+        <li><a href="about.html" class="hover:underline">About</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="font-semibold">Support</h4>
+      <ul class="mt-2 text-sm text-gray-600 space-y-2">
+        <li><a href="contact.html" class="hover:underline">Contact</a></li>
+        <li><a href="#faq" class="hover:underline">FAQs</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="font-semibold">Contact</h4>
+      <p class="text-sm text-gray-600 mt-2">info@redescreation.in</p>
+      <p class="text-sm text-gray-600">+91 96766 59153</p>
+      <div class="flex gap-3 mt-4">
+        <a href="#" aria-label="facebook"><img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" class="w-6"></a>
+        <a href="#" aria-label="instagram"><img src="https://cdn-icons-png.flaticon.com/512/733/733558.png" class="w-6"></a>
+        <a href="#" aria-label="twitter"><img src="https://cdn-icons-png.flaticon.com/512/733/733579.png" class="w-6"></a>
+      </div> 
+    </div>
+  </div>
+  <div class="border-t py-4">
+    <div class="mx-auto max-w-6x1 px-4 sm:px-6 lg:px-8 text-sm text-gray-600 flex items-center justify-between">
+      <div>© <span id="year"></span> Redes Creation (Gifymo). All rights reserved.</div>
+      <div>Designed for workshop experiences • Built with Tailwind</div>
+    </div>
+  </div>
+</footer>
+
+  <!-- Scripts -->
+  <script>
+    // set year
+    document.getElementById('currYear').textContent = new Date().getFullYear();
+
+    // mobile menu
+    const mobileToggle = document.getElementById('mobile-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileBackdrop = document.getElementById('mobile-backdrop');
+    const mobileClose = document.getElementById('mobile-close');
+    function openMobile() {
+      mobileMenu.querySelector('aside').classList.remove('-translate-x-full');
+      mobileMenu.querySelector('aside').setAttribute('aria-hidden','false');
+      mobileBackdrop.classList.add('opacity-100');
+      mobileBackdrop.style.pointerEvents = 'auto';
+    }
+    function closeMobile() {
+      mobileMenu.querySelector('aside').classList.add('-translate-x-full');
+      mobileMenu.querySelector('aside').setAttribute('aria-hidden','true');
+      mobileBackdrop.classList.remove('opacity-100');
+      mobileBackdrop.style.pointerEvents = 'none';
+    }
+    mobileToggle.addEventListener('click', openMobile);
+    mobileClose.addEventListener('click', closeMobile);
+    mobileBackdrop.addEventListener('click', closeMobile);
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMobile(); });
+
+    // simple intersection observer for animations
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('animate-fadeInUp');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('article, section').forEach(el => {
+      if (!el.classList.contains('animate-fadeInUp')) io.observe(el);
+    });
+
+    // comment form (demo)
+    function submitComment() {
+      const name = document.getElementById('cname').value.trim();
+      const email = document.getElementById('cemail').value.trim();
+      const comment = document.getElementById('ccomment').value.trim();
+      const fb = document.getElementById('commentFeedback');
+      if (!name || !email || !comment) {
+        fb.textContent = 'Please fill all fields.';
+        fb.classList.remove('hidden');
+        fb.classList.add('text-red-600');
+        return;
+      }
+      fb.textContent = 'Thanks! Your comment is submitted (prototype).';
+      fb.classList.remove('hidden');
+      fb.classList.remove('text-red-600');
+      fb.classList.add('text-green-600');
+      setTimeout(()=> { fb.classList.add('hidden'); document.getElementById('commentForm').reset(); }, 3000);
+    }
+
+    // contact form (demo)
+    function submitContact() {
+      const name = document.getElementById('cf_name').value.trim();
+      const email = document.getElementById('cf_email').value.trim();
+      const msg = document.getElementById('cf_message').value.trim();
+      const fb = document.getElementById('contactFeedback');
+      if (!name || !email || !msg) {
+        fb.textContent = 'Please complete the form.';
+        fb.classList.remove('hidden');
+        fb.classList.add('text-red-600');
+        return;
+      }
+      fb.textContent = 'Message sent (prototype). We will get back to you!';
+      fb.classList.remove('hidden');
+      fb.classList.remove('text-red-600');
+      fb.classList.add('text-green-600');
+      setTimeout(()=> { fb.classList.add('hidden'); document.getElementById('contactForm').reset(); }, 3000);
+    }
+
+    // sidebar newsletter demo
+    document.getElementById('sidebarNewsletter').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const email = this.querySelector('input[type="email"]').value.trim();
+      const fb = document.getElementById('sideNewsFeedback');
+      if (!email) {
+        fb.textContent = 'Please enter a valid email.';
+        fb.classList.remove('hidden');
+        fb.classList.add('text-red-600');
+        return;
+      }
+      fb.textContent = 'Subscribed (prototype). Check your inbox!';
+      fb.classList.remove('hidden');
+      fb.classList.remove('text-red-600');
+      fb.classList.add('text-green-600');
+      setTimeout(()=> fb.classList.add('hidden'), 3000);
+      this.reset();
+    });
+
+    // search filter for blog list & sidebar
+    const searchMain = document.getElementById('searchInput');
+    const searchSide = document.getElementById('sidebarSearch');
+    function performSearch(query) {
+      query = query.trim().toLowerCase();
+      const articles = document.querySelectorAll('main article');
+      articles.forEach(a => {
+        const text = (a.innerText || '').toLowerCase();
+        if (!query || text.includes(query)) a.style.display = '';
+        else a.style.display = 'none';
+      });
+    }
+    if (searchMain) searchMain.addEventListener('input', (e)=>performSearch(e.target.value));
+    if (searchSide) searchSide.addEventListener('input', (e)=>performSearch(e.target.value));
+  </script>
+</body>
+</html>

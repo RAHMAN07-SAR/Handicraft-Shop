@@ -1,0 +1,739 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Redes Creation — Light Pink Giftshop Prototype</title>
+  <meta name="description" content="Redes Creation — curated gifts & handcrafted products. Light-pink themed prototype built with Tailwind CSS." />
+<!-- Tailwind CDN for quick prototype (replace with compiled Tailwind in production) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Tailwind extended theme for light-pink palette and animations
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'lp-50': '#FFF7F9',
+            'lp-100': '#FFEFF4',
+            'lp-200': '#FFD9E6',
+            'lp-300': '#FFC0D4',
+            'lp-500': '#FF86B0',
+            'lp-700': '#D94E80',
+            'accent': '#FF86B0'
+          },
+          keyframes: {
+            floaty: {
+              '0%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-8px)' },
+              '100%': { transform: 'translateY(0px)' }
+            },
+            fadeInUp: {
+              '0%': { opacity: 0, transform: 'translateY(18px)' },
+              '100%': { opacity: 1, transform: 'translateY(0)' }
+            },
+            slideInLeft: {
+              '0%': { opacity: 0, transform: 'translateX(-18px)' },
+              '100%': { opacity: 1, transform: 'translateX(0)' }
+            },
+            slideInRight: {
+              '0%': { opacity: 0, transform: 'translateX(18px)' },
+              '100%': { opacity: 1, transform: 'translateX(0)' }
+            },
+            pulseSoft: {
+              '0%': { transform: 'scale(1)' },
+              '50%': { transform: 'scale(1.02)' },
+              '100%': { transform: 'scale(1)' }
+            }
+          },
+          animation: {
+            floaty: 'floaty 4s ease-in-out infinite',
+            fadeInUp: 'fadeInUp 700ms ease-out both',
+            slideInLeft: 'slideInLeft 600ms ease-out both',
+            slideInRight: 'slideInRight 600ms ease-out both',
+            pulseSoft: 'pulseSoft 6s ease-in-out infinite'
+          },
+          boxShadow: {
+            'soft-xl': '0 14px 40px rgba(216, 78, 128, 0.06)'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Minor helper utilities for the prototype */
+    .dotted { border-top: 2px dotted rgba(0,0,0,0.06); }
+    .card-shadow { box-shadow: 0 8px 30px rgba(0,0,0,0.06); }
+    .max-w-6x1 { max-width: 1100px; } /* user asked for canvas width use */
+    :focus { outline: 3px solid rgba(255,122,167,0.18); outline-offset: 2px; }
+    .hero-image { background-size: cover; background-position: center; }
+  </style> 
+</head>
+<body class="antialiased text-gray-800 bg-lp-50">
+
+  <!-- Skip link -->
+  <a class="sr-only focus:not-sr-only fixed left-4 top-4 bg-white px-3 py-2 rounded shadow" href="#main">Skip to content</a>
+
+  <!-- Top bar -->
+  <div class="w-full bg-white border-b">
+    <div class="mx-auto max-w-6x1 px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between py-3 text-sm text-gray-600">
+        <div class="flex items-center gap-6">
+          <div class="flex items-center gap-2">
+            <svg class="w-4 h-4 text-gray-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7-5 7 5-7 5-7-5z"></path></svg>
+            <span>46 Kingston Ave, Queensbury</span>
+          </div>
+          <div>Free shipping on orders over <strong>$99</strong></div>
+        </div>
+        <div class="flex items-center gap-6">
+          <div>support@redescreation.in</div>
+          <div>+91 96766 59153</div>
+          <a href="contact.html" class="text-lp-700">Contact</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header / Navigation -->
+  <header class="bg-white shadow sticky top-0 z-50">
+    <div class="mx-auto max-w-6x1 px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between py-4">
+        <div class="flex items-center gap-4">
+          <!-- Logo -->
+          <a href="index.html" class="flex items-center gap-3" aria-label="Gifymo home">
+            <img src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=80&auto=format&fit=crop&ixlib=rb-4.0.3&s=logo" alt="Gifymo logo" class="w-10 h-10 rounded-full border-2 border-lp-100 object-cover" />
+            <div>
+              <div class="text-xl font-extrabold leading-none">Gifymo</div>
+              <div class="text-xs text-gray-500 -mt-1">Gifts & Curations</div>
+            </div>
+          </a> 
+
+          <!-- Desktop nav -->
+          <nav class="hidden md:flex items-center gap-6" aria-label="Main navigation">
+            <a href="index.html" class="py-2 px-3 rounded hover:bg-lp-100">Home</a>
+            <a href="products.html" class="py-2 px-3 rounded hover:bg-lp-100">Products</a>
+            <a href="about.html" class="py-2 px-3 rounded bg-lp-100 text-lp-700 font-medium">About</a>
+            <a href="workshops.html" class="py-2 px-3 rounded hover:bg-lp-100">workshops</a>
+            <a href="blog.html" class="py-2 px-3 rounded hover:bg-lp-100">Blog</a>
+            <a href="contact.html" class="py-2 px-3 rounded hover:bg-lp-100">Contact</a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <div class="hidden md:block">
+            <label class="relative block">
+              <span class="sr-only">Search</span>
+              <input aria-label="Search" placeholder="Search..." class="border rounded-full px-4 py-2 text-sm w-64 focus:ring-2 focus:ring-accent focus:outline-none" />
+              <svg class="absolute right-3 top-3 w-4 h-4 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35"></path></svg>
+            </label>
+          </div>
+
+          <!-- Mobile menu button -->
+          <button id="mobile-toggle" aria-controls="mobile-menu" aria-expanded="false" class="md:hidden p-2 rounded border focus:ring-2 focus:ring-accent" title="Open menu">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile slide-out -->
+    <div id="mobile-menu" class="fixed inset-0 z-50 pointer-events-none">
+      <div id="mobile-backdrop" class="absolute inset-0 bg-black/30 opacity-0 transition-opacity"></div>
+      <aside class="absolute left-0 top-0 w-80 h-full bg-white p-6 transform -translate-x-full transition-transform shadow-lg" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <img src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=80&auto=format&fit=crop&ixlib=rb-4.0.3&s=logo" alt="Gifymo" class="w-10 h-10 rounded-full" />
+            <div class="font-bold">Gifymo</div>
+          </div>
+          <button id="mobile-close" aria-label="Close menu" class="p-2 rounded">✕</button>
+        </div>
+        <nav class="mt-8 flex flex-col gap-4">
+          <a href="index.html" class="py-2">Home</a>
+          <a href="products.html" class="py-2">Products</a>
+          <a href="about.html" class="py-2 font-medium text-lp-700">About</a>
+          <a href="workshops.html" class="py-2">workshop</a>
+          <a href="blog.html" class="py-2">Blog</a>
+          <a href="contact.html" class="py-2">Contact</a>
+        </nav>
+        <div class="mt-8 flex gap-3">
+          <a href="#" aria-label="facebook"><img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="facebook" class="w-6"></a>
+          <a href="#" aria-label="instagram"><img src="https://cdn-icons-png.flaticon.com/512/733/733558.png" alt="instagram" class="w-6"></a>
+          <a href="#" aria-label="twitter"><img src="https://cdn-icons-png.flaticon.com/512/733/733579.png" alt="twitter" class="w-6"></a>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="home" class="hero-image bg-[url('https://images.unsplash.com/photo-1492684223066-81342ee5ff30?q=80&w=600&auto=format&fit=crop&ixlib=rb-4.0.3&s=occasion')]">
+    <div class="bg-gradient-to-r from-white/85 via-white/70 to-transparent">
+      <div class="mx-auto max-w-6x1 px-4 sm:px-6 lg:px-8 py-16 lg:py-28">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+          <div class="animate-fadeInUp">
+            <p class="text-sm text-lp-700">× New Arrivals ×</p>
+            <h1 class="text-5xl font-extrabold leading-tight mt-4 text-gray-800">Send Your Love — Curated Gift Boxes & Handcrafted Finds</h1>
+            <p class="mt-4 text-lg text-gray-600 max-w-xl">Beautifully packaged gifts, sustainable sourcing, and heartfelt notes — perfect for birthdays, anniversaries, and small surprises.</p>
+            <div class="mt-6 flex gap-4">
+              <a href="products.html" class="px-6 py-3 bg-accent text-white rounded-lg shadow hover:scale-105 transform transition">Shop Now</a>
+              <a href="contact.html" class="px-4 py-3 border rounded-lg hover:bg-lp-100">Contact Us</a>
+            </div>
+            <div class="mt-6 flex items-center gap-4 text-sm text-gray-700">
+              <div class="flex items-center gap-2">
+                <svg class="w-5 h-5 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7-5 7 5-7 5-7-5z"/></svg>
+                <span>Free delivery over $99</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <svg class="w-5 h-5 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3"/></svg>
+                <span>24/7 customer support</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="relative">
+            <div class="rounded-xl overflow-hidden card-shadow animate-floaty">
+              <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=prod3" alt="gift box hero" class="w-full h-96 object-cover" />
+            </div>
+            <div class="absolute -bottom-8 left-6 bg-white p-4 rounded-lg border card-shadow w-64">
+              <div class="text-sm text-gray-500">From</div>
+              <div class="text-xl font-bold">$29.90</div>
+              <div class="text-sm text-gray-600 mt-2">Custom ribbon, note card & eco wrap</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED CATEGORIES -->
+  <section id="categories" class="mx-auto max-w-6x1 px-4 sm:px-6 lg:px-8 py-12">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+      <article id="garment" class="text-center p-6 rounded-lg bg-white card-shadow hover:shadow-lg transition">
+        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=600&auto=format&fit=crop&ixlib=rb-4.0.3&s=garment" alt="garment care" class="w-28 h-28 object-cover mx-auto rounded-full border-2 border-lp-100" />
+        <h3 class="font-semibold mt-4">Garment Care</h3>
+        <p class="text-sm text-gray-500 mt-2">Preserve delicate fabrics with our curated care kits.</p>
+        <a href="products.html" class="mt-4 inline-block text-sm text-accent">Shop Garment Care →</a>
+      </article>
+
+      <article id="home-living" class="text-center p-6 rounded-lg bg-white card-shadow hover:shadow-lg transition">
+        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=600&auto=format&fit=crop&ixlib=rb-4.0.3&s=home" alt="home living" class="w-28 h-28 object-cover mx-auto rounded-full border-2 border-lp-100" />
+        <h3 class="font-semibold mt-4">Home & Living</h3>
+        <p class="text-sm text-gray-500 mt-2">Thoughtful items to brighten any home corner.</p>
+        <a href="products.html" class="mt-4 inline-block text-sm text-accent">Explore Home & Living →</a>
+      </article>
+
+      <article id="jewelry" class="text-center p-6 rounded-lg bg-white card-shadow hover:shadow-lg transition">
+        <img src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4?q=80&w=600&auto=format&fit=crop&ixlib=rb-4.0.3&s=jewelry" alt="jewelry" class="w-28 h-28 object-cover mx-auto rounded-full border-2 border-lp-100" />
+        <h3 class="font-semibold mt-4">Jewelry & Accessories</h3>
+        <p class="text-sm text-gray-500 mt-2">Handmade pieces with personality and charm.</p>
+        <a href="products.html" class="mt-4 inline-block text-sm text-accent">See Jewelry →</a>
+      </article>
+
+      <article class="text-center p-6 rounded-lg bg-white card-shadow hover:shadow-lg transition">
+        <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?q=80&w=600&auto=format&fit=crop&ixlib=rb-4.0.3&s=occasion" alt="occasion gifts" class="w-28 h-28 object-cover mx-auto rounded-full border-2 border-lp-100" />
+        <h3 class="font-semibold mt-4">Occasion Gifts</h3>
+        <p class="text-sm text-gray-500 mt-2">Curated collections for birthdays, anniversaries and more.</p>
+        <a href="products.html" class="mt-4 inline-block text-sm text-accent">Shop Occasions →</a>
+      </article>
+    </div>
+  </section>
+
+  <!-- FEATURED PRODUCTS GRID -->
+  <section id="featured" class="mx-auto max-w-6x1 px-4 sm:px-6 lg:px-8 py-12">
+    <div class="flex items-center justify-between mb-6">
+      <h2 class="text-2xl font-bold">Gifts for all occasions</h2>
+      <div class="text-sm text-gray-600">Variants and technical</div>
+    </div>
+
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-10">
+      <!-- Product Card 1 -->
+      <div class="text-center p-4 bg-white rounded-lg card-shadow hover:scale-105 transition transform">
+        <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=prod3" alt="Hallmark Stuffed Snoopy" class="mx-auto w-40 h-40 object-contain" />
+        <div class="mt-4 text-xl font-semibold">$132</div>
+        <div class="mt-2 font-medium">Hallmark Stuffed Snoopy</div>
+        <div class="mt-3 text-yellow-400">★★★★★</div>
+        <div class="mt-4 flex justify-center gap-2">
+          <button class="px-4 py-2 bg-accent text-white rounded">Add to cart</button>
+          <button class="px-3 py-2 border rounded">Wishlist</button>
+        </div>
+      </div>
+
+      <!-- Product Card 2 -->
+      <div class="text-center p-4 bg-white rounded-lg card-shadow hover:scale-105 transition transform">
+        <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=prod3" alt="Hummingbird statue" class="mx-auto w-40 h-40 object-contain" />
+        <div class="mt-4 text-xl font-semibold">$112 <span class="text-sm line-through text-gray-400">$141</span></div>
+        <div class="mt-2 font-medium">Throated Hummingbird Statue Figurine</div>
+        <div class="mt-3 text-yellow-400">★★★★★</div>
+        <div class="mt-4">
+          <button class="px-4 py-2 border rounded">View details</button>
+        </div>
+      </div>
+
+      <!-- Product Card 3 -->
+      <div class="text-center p-4 bg-white rounded-lg card-shadow hover:scale-105 transition transform">
+        <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=prod3" alt="Perpetual calendar" class="mx-auto w-40 h-40 object-contain" />
+        <div class="mt-4 text-xl font-semibold">$92 <span class="text-sm line-through text-gray-400">$117</span></div>
+        <div class="mt-2 font-medium">The Golden Girls Perpetual Calendar</div>
+        <div class="mt-3 text-yellow-400">★★★★★</div>
+        <div class="mt-4"><button class="px-4 py-2 border rounded">View details</button></div>
+      </div>
+
+      <!-- Product Card 4 -->
+      <div class="text-center p-4 bg-white rounded-lg card-shadow hover:scale-105 transition transform">
+        <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=prod3" alt="The Bum Box" class="mx-auto w-40 h-40 object-contain" />
+        <div class="mt-4 text-xl font-semibold">$148 <span class="text-sm line-through text-gray-400">$187</span></div>
+        <div class="mt-2 font-medium">The Bum Box</div>
+        <div class="mt-3 text-yellow-400">★★★★☆</div>
+        <div class="mt-4"><button class="px-4 py-2 bg-accent text-white rounded">Buy now</button></div>
+      </div>
+    </div>
+
+    <!-- Pagination -->
+    <div class="mt-8 flex justify-center">
+      <nav class="inline-flex rounded-md -space-x-px" aria-label="Pagination">
+        <a href="#" class="px-3 py-2 rounded-l-md border bg-white">Prev</a>
+        <a href="#" class="px-3 py-2 border bg-accent text-white">1</a>
+        <a href="#" class="px-3 py-2 border bg-white">2</a>
+        <a href="#" class="px-3 py-2 border bg-white">3</a>
+        <a href="#" class="px-3 py-2 rounded-r-md border bg-white">Next</a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- ABOUT + MISSION -->
+  <section id="our-story" class="bg-white py-12">
+    <div class="mx-auto max-w-6x1 px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+      <div class="lg:col-span-2">
+        <h2 class="text-3xl font-bold">Our Story</h2>
+        <p class="mt-4 text-gray-600">Redes Creation began with a simple idea: make gift-giving feel personal again. We curate products that tell stories — handmade pieces, eco-friendly packaging, and thoughtful combinations that make the receiver feel seen. Our mission is to reduce waste, support artisans and create delight.</p>
+        <ul class="mt-4 list-disc ml-6 text-gray-600">
+          <li>Ethically sourced materials</li>
+          <li>Handmade & small-batch products</li>
+          <li>Fast, careful shipping & great customer service</li>
+        </ul>
+
+        <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 bg-lp-50 rounded-lg card-shadow">
+            <h4 class="font-semibold">Sustainable Packaging</h4>
+            <p class="text-sm text-gray-600 mt-2">We use recycled materials and aim to minimize waste in every box.</p>
+          </div>
+          <div class="p-4 bg-lp-50 rounded-lg card-shadow">
+            <h4 class="font-semibold">Handmade Partnerships</h4>
+            <p class="text-sm text-gray-600 mt-2">We partner with artisans across regions to create unique products.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-6 bg-white rounded-lg shadow">
+        <h3 class="font-semibold">Founder — Priya Sharma</h3>
+        <p class="mt-2 text-sm text-gray-600">A note from the founder: "We started to make gifting personal again — every package is prepared with the receiver in mind."</p>
+        <div class="mt-4 flex items-center gap-3">
+          <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=200&auto=format&fit=crop&ixlib=rb-4.0.3&s=founder" alt="Founder Priya" class="w-12 h-12 rounded-full object-cover" />
+          <div class="text-sm">
+            <div class="font-medium">Priya Sharma</div>
+            <div class="text-gray-500">Founder & Curator</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO WITH FILTERS -->
+  <section id="portfolio" class="mx-auto max-w-6x1 px-4 sm:px-6 lg:px-8 py-12">
+    <h2 class="text-2xl font-bold mb-6">Portfolio</h2>
+    <div class="flex gap-3 mb-6" role="tablist" aria-label="Portfolio filters">
+      <button class="filter-btn px-4 py-2 rounded bg-accent text-white" data-filter="all">All</button>
+      <button class="filter-btn px-4 py-2 rounded border" data-filter="boxes">Boxes</button>
+      <button class="filter-btn px-4 py-2 rounded border" data-filter="jewelry">Jewelry</button>
+      <button class="filter-btn px-4 py-2 rounded border" data-filter="home">Home</button>
+    </div>
+    <div id="portfolioGrid" class="grid grid-cols-2 md:grid-cols-4 gap-6">
+      <figure class="portfolio-item bg-white rounded-lg overflow-hidden card-shadow" data-category="boxes">
+        <img src="https://images.unsplash.com/photo-1545239351-1141bd82e8a6?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=port1" alt="Luxury Gift Box" class="w-full h-40 object-cover" />
+        <figcaption class="p-4 text-sm">Luxury Gift Box</figcaption>
+      </figure>
+      <figure class="portfolio-item bg-white rounded-lg overflow-hidden card-shadow" data-category="jewelry">
+        <img src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=port2" alt="Necklace" class="w-full h-40 object-cover" />
+        <figcaption class="p-4 text-sm">Beaded Necklace</figcaption>
+      </figure>
+      <figure class="portfolio-item bg-white rounded-lg overflow-hidden card-shadow" data-category="home">
+        <img src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=port2" alt="Decor Tray" class="w-full h-40 object-cover" />
+        <figcaption class="p-4 text-sm">Ceramic Tray</figcaption>
+      </figure>
+      <figure class="portfolio-item bg-white rounded-lg overflow-hidden card-shadow" data-category="boxes">
+        <img src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=port2" alt="Mini Surprise Box" class="w-full h-40 object-cover" />
+        <figcaption class="p-4 text-sm">Mini Surprise Box</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS CAROUSEL -->
+  <section class="bg-white py-12">
+    <div class="mx-auto max-w-6x1 px-4 sm:px-6 lg:px-8">
+      <h2 class="text-2xl font-bold mb-6">What customers say</h2>
+      <div id="testimonials" class="relative overflow-hidden">
+        <div class="flex gap-6 transition-transform duration-700" style="transform:translateX(0%)">
+          <blockquote class="p-6 bg-lp-50 rounded-lg min-w-[320px]">
+            <p>"Amazing quality and thoughtful packaging — I loved the little note included!"</p>
+            <footer class="mt-4 font-semibold">— Ananya</footer>
+          </blockquote>
+          <blockquote class="p-6 bg-lp-50 rounded-lg min-w-[320px]">
+            <p>"Fast delivery and great customer service. Highly recommend."</p>
+            <footer class="mt-4 font-semibold">— Rohit</footer>
+          </blockquote>
+          <blockquote class="p-6 bg-lp-50 rounded-lg min-w-[320px]">
+            <p>"Perfect gift for my sister. She loved it!"</p>
+            <footer class="mt-4 font-semibold">— Meera</footer>
+          </blockquote>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING CARDS -->
+  <section class="mx-auto max-w-6x1 px-4 sm:px-6 lg:px-8 py-12">
+    <h2 class="text-2xl font-bold mb-6">Pricing</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="p-6 border rounded-lg">
+        <h3 class="font-semibold">Starter</h3>
+        <div class="text-3xl font-bold mt-4">$19<span class="text-sm">/mo</span></div>
+        <ul class="mt-4 list-inside list-disc text-gray-600">
+          <li>Basic support</li>
+          <li>5 product uploads</li>
+        </ul>
+        <a href="#" class="mt-6 inline-block px-4 py-2 border rounded">Sign Up</a>
+      </div>
+      <div class="p-6 border-2 border-accent rounded-lg bg-accent/10">
+        <h3 class="font-semibold">Popular</h3>
+        <div class="text-3xl font-bold mt-4">$49<span class="text-sm">/mo</span></div>
+        <ul class="mt-4 list-inside list-disc text-gray-600">
+          <li>Priority support</li>
+          <li>50 product uploads</li>
+        </ul>
+        <a href="#" class="mt-6 inline-block px-4 py-2 bg-accent text-white rounded">Purchase</a>
+      </div>
+      <div class="p-6 border rounded-lg">
+        <h3 class="font-semibold">Enterprise</h3>
+        <div class="text-3xl font-bold mt-4">$99<span class="text-sm">/mo</span></div>
+        <ul class="mt-4 list-inside list-disc text-gray-600">
+          <li>Dedicated account manager</li>
+          <li>Unlimited uploads</li>
+        </ul>
+        <a href="#" class="mt-6 inline-block px-4 py-2 border rounded">Contact Sales</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOG PREVIEWS -->
+  <section id="blog" class="bg-lp-50 py-12">
+    <div class="mx-auto max-w-6x1 px-4 sm:px-6 lg:px-8">
+      <h2 class="text-2xl font-bold mb-6">From the blog</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <article class="bg-white p-4 rounded-lg">
+          <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=blog1" alt="Blog 1" class="w-full h-40 object-cover rounded" />
+          <h3 class="mt-4 font-semibold">Gift wrapping tips for every occasion</h3>
+          <p class="text-sm text-gray-600 mt-2">Handy tips to make your presents look extra special.</p>
+        </article>
+        <article class="bg-white p-4 rounded-lg">
+          <img src="https://images.unsplash.com/photo-1503602642458-232111445657?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=blog2" alt="Blog 2" class="w-full h-40 object-cover rounded" />
+          <h3 class="mt-4 font-semibold">Sustainable packaging ideas</h3>
+          <p class="text-sm text-gray-600 mt-2">Small changes that make a big environmental impact.</p>
+        </article>
+        <article class="bg-white p-4 rounded-lg">
+          <img src="https://images.unsplash.com/photo-1503602642458-232111445657?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=blog2" alt="Blog 3" class="w-full h-40 object-cover rounded" />
+          <h3 class="mt-4 font-semibold">How we source our artisans</h3>
+          <p class="text-sm text-gray-600 mt-2">Story of our craft partners and small businesses.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ ACCORDION -->
+  <section class="mx-auto max-w-6x1 px-4 sm:px-6 lg:px-8 py-12">
+    <h2 class="text-2xl font-bold mb-6">FAQ</h2>
+    <div class="space-y-4">
+      <details class="p-4 border rounded" aria-details>
+        <summary class="font-semibold">What is your shipping policy?</summary>
+        <p class="mt-2 text-gray-600">We offer standard shipping on all orders; expedited shipping available at checkout.</p>
+      </details>
+      <details class="p-4 border rounded">
+        <summary class="font-semibold">Can I return an item?</summary>
+        <p class="mt-2 text-gray-600">Returns accepted within 14 days if the item is unused and in original packaging.</p>
+      </details>
+      <details class="p-4 border rounded">
+        <summary class="font-semibold">Do you offer custom orders?</summary>
+        <p class="mt-2 text-gray-600">Yes — reach out via the contact form to discuss your requirements.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="bg-white py-12">
+    <div class="mx-auto max-w-6x1 px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-8">
+      <div class="bg-lp-50 p-6 rounded-lg">
+        <h2 class="text-2xl font-bold">Get in touch</h2>
+        <p class="mt-2 text-gray-600">We'd love to hear from you — send us a message and we'll respond shortly.</p>
+        <form id="contactForm" class="mt-6 space-y-4" action="#" onsubmit="event.preventDefault(); handleFormSubmit()">
+          <div>
+            <label class="block text-sm">Name</label>
+            <input id="name" required class="w-full border rounded px-3 py-2" />
+          </div>
+          <div>
+            <label class="block text-sm">Email</label>
+            <input id="email" type="email" required class="w-full border rounded px-3 py-2" />
+          </div>
+          <div>
+            <label class="block text-sm">Phone</label>
+            <input id="phone" value="+91 96766 59153" class="w-full border rounded px-3 py-2" />
+          </div>
+          <div>
+            <label class="block text-sm">Message</label>
+            <textarea id="message" required class="w-full border rounded px-3 py-2 h-28"></textarea>
+          </div>
+          <div>
+            <button class="px-4 py-2 bg-accent text-white rounded">Send Message</button>
+          </div>
+        </form>
+      </div>
+      <div class="bg-lp-50 p-6 rounded-lg">
+        <h3 class="font-semibold">Our Address</h3>
+        <p class="mt-2 text-gray-600">Banguluru</p>
+        <p class="mt-1 text-gray-600">Phone: +91 96766 59153</p>
+        <p class="mt-1 text-gray-600">Email: info@redescreation.in</p>
+        <p class="mt-1 text-gray-600">Domain: www.redescreation.in</p>
+        <div class="mt-4">
+          <!-- Map embed (static placeholder) -->
+          <iframe title="map" src="https://maps.google.com/maps?q=Banguluru&t=&z=13&ie=UTF8&iwloc=&output=embed" class="w-full h-64 border-0 rounded" aria-hidden="false"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+<footer class="bg-white border-t mt-8">
+  <div class="mx-auto max-w-6x1 px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 md:grid-cols-4 gap-6">
+    <div>
+      <h4 class="text-xl font-bold">Gifymo</h4>
+      <p class="text-sm text-gray-600 mt-2">Workshops, classes and creative experiences.</p>
+    </div>
+    <div>
+      <h4 class="font-semibold">Explore</h4>
+      <ul class="mt-2 text-sm text-gray-600 space-y-2">
+        <li><a href="products.html" class="hover:underline">Products</a></li>
+        <li><a href="blog.html" class="hover:underline">Blog</a></li>
+        <li><a href="about.html" class="hover:underline">About</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="font-semibold">Support</h4>
+      <ul class="mt-2 text-sm text-gray-600 space-y-2">
+        <li><a href="contact.html" class="hover:underline">Contact</a></li>
+        <li><a href="#faq" class="hover:underline">FAQs</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="font-semibold">Contact</h4>
+      <p class="text-sm text-gray-600 mt-2">info@redescreation.in</p>
+      <p class="text-sm text-gray-600">+91 96766 59153</p>
+      <div class="flex gap-3 mt-4">
+        <a href="#" aria-label="facebook"><img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" class="w-6"></a>
+        <a href="#" aria-label="instagram"><img src="https://cdn-icons-png.flaticon.com/512/733/733558.png" class="w-6"></a>
+        <a href="#" aria-label="twitter"><img src="https://cdn-icons-png.flaticon.com/512/733/733579.png" class="w-6"></a>
+      </div>
+    </div>
+  </div>
+  <div class="border-t py-4">
+    <div class="mx-auto max-w-6x1 px-4 sm:px-6 lg:px-8 text-sm text-gray-600 flex items-center justify-between">
+      <div>© <span id="year"></span> Redes Creation (Gifymo). All rights reserved.</div>
+      <div>Designed for workshop experiences • Built with Tailwind</div>
+    </div>
+  </div>
+</footer>
+
+  <!-- Floating cart / quick-access -->
+  <a href="#cart" class="fixed right-6 bottom-6 bg-accent text-white px-4 py-3 rounded-full shadow-lg flex items-center gap-3 hover:bg-accent-600 transition">
+    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4"/></svg>
+    <span class="font-medium">Cart</span>
+  </a>
+
+  <!-- Accessibility: Skip to content -->
+  <a href="index.html" class="sr-only focus:not-sr-only fixed left-4 top-4 bg-white px-3 py-2 rounded shadow">Skip to content</a>
+
+  <!-- SCRIPTS -->
+  <script>
+    // set year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile menu toggle
+    const mobileToggle = document.getElementById('mobile-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileBackdrop = document.getElementById('mobile-backdrop');
+    const mobileClose = document.getElementById('mobile-close');
+
+    function openMobile() {
+      mobileMenu.querySelector('aside').classList.remove('-translate-x-full');
+      mobileMenu.querySelector('aside').setAttribute('aria-hidden', 'false');
+      mobileBackdrop.classList.add('opacity-100');
+      mobileBackdrop.style.pointerEvents = 'auto';
+      mobileToggle.setAttribute('aria-expanded', 'true');
+    }
+    function closeMobile() {
+      mobileMenu.querySelector('aside').classList.add('-translate-x-full');
+      mobileMenu.querySelector('aside').setAttribute('aria-hidden', 'true');
+      mobileBackdrop.classList.remove('opacity-100');
+      mobileBackdrop.style.pointerEvents = 'none';
+      mobileToggle.setAttribute('aria-expanded', 'false');
+    }
+
+    mobileToggle.addEventListener('click', openMobile);
+    mobileClose.addEventListener('click', closeMobile);
+    mobileBackdrop.addEventListener('click', closeMobile);
+
+    // portfolio filter
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('bg-accent', 'text-white'));
+        btn.classList.add('bg-accent', 'text-white');
+        const f = btn.dataset.filter;
+        document.querySelectorAll('.portfolio-item').forEach(item => {
+          if (f === 'all' || item.dataset.category === f) item.style.display = 'block';
+          else item.style.display = 'none';
+        });
+      });
+    });
+
+    // testimonials simple auto-slide
+    (function(){
+      const container = document.querySelector('#testimonials > div');
+      if(!container) return;
+      let idx = 0;
+      const items = container.children.length;
+      setInterval(()=> {
+        idx = (idx+1) % items;
+        const shift = idx * (container.children[0].offsetWidth + 24); // include gap
+        container.style.transform = `translateX(-${shift}px)`;
+      }, 4500);
+    })();
+
+    // contact form prototype handler
+    function handleFormSubmit(){
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      if(!name || !email || !message){
+        alert('Please fill required fields');
+        return;
+      }
+      const confirmation = document.createElement('div');
+      confirmation.className = 'fixed left-1/2 top-6 transform -translate-x-1/2 bg-accent text-white px-6 py-3 rounded shadow-lg animate-fadeInUp';
+      confirmation.textContent = 'Thanks! Your message has been received (prototype).';
+      document.body.appendChild(confirmation);
+      setTimeout(()=> confirmation.remove(), 4000);
+      document.getElementById('contactForm').reset();
+    }
+
+    // Accessibility: trap focus in mobile menu when open
+    (function(){
+      let lastFocused;
+      function trap(e){
+        if(mobileMenu.getAttribute('aria-hidden') === 'false'){
+          const focusable = mobileMenu.querySelectorAll('a,button,input,textarea');
+          if(focusable.length === 0) return;
+          const first = focusable[0];
+          const last = focusable[focusable.length - 1];
+          if(e.key === 'Tab'){
+            if(e.shiftKey && document.activeElement === first){
+              e.preventDefault(); last.focus();
+            } else if(!e.shiftKey && document.activeElement === last){
+              e.preventDefault(); first.focus();
+            }
+          }
+          if(e.key === 'Escape'){
+            mobileMenu.style.transform = 'translateX(100%)';
+            mobileMenu.setAttribute('aria-hidden', 'true');
+            lastFocused && lastFocused.focus();
+          }
+        }
+      }
+      document.addEventListener('keydown', trap);
+      mobileMenuBtn.addEventListener('click', ()=> { lastFocused = document.activeElement; });
+    })();
+
+    // lazy load images via loading attribute fallback
+    document.querySelectorAll('img').forEach(img => img.setAttribute('loading','lazy'));
+
+    // on-scroll reveal
+    (function(){
+      const io = new IntersectionObserver((entries)=> {
+        entries.forEach(entry => {
+          if(entry.isIntersecting){
+            entry.target.classList.add('animate-fadeInUp');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.animate-fade').forEach(el => io.observe(el));
+    })();
+
+  </script>
+
+  <!-- SMALL PRINT / EXTRA LAYOUT CONTENT (several blocks to expand file size while remaining useful) -->
+  <!-- These blocks replicate common ecommerce sections (promos, trust badges, product detail pattern, newsletter CTA) -->
+  <section class="mx-auto max-w-6x1 px-4 sm:px-6 lg:px-8 py-10">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="bg-white p-6 rounded-lg card-shadow text-center">
+        <svg class="mx-auto mb-3 w-10 h-10 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 8l7-5 7 5-7 5-7-5z"/></svg>
+        <h4 class="font-semibold">Free Delivery</h4>
+        <p class="text-sm text-gray-600 mt-2">On orders over $99 — fast & reliable shipping worldwide.</p>
+      </div>
+      <div class="bg-white p-6 rounded-lg card-shadow text-center">
+        <svg class="mx-auto mb-3 w-10 h-10 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3"/></svg>
+        <h4 class="font-semibold">Support 24/7</h4>
+        <p class="text-sm text-gray-600 mt-2">Our team is always available to help with questions.</p>
+      </div>
+      <div class="bg-white p-6 rounded-lg card-shadow text-center">
+        <svg class="mx-auto mb-3 w-10 h-10 text-accent" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+        <h4 class="font-semibold">Quality Guarantee</h4>
+        <p class="text-sm text-gray-600 mt-2">We stand behind our products with transparent policies.</p>
+      </div>
+    </div>
+  </section> 
+
+  <section class="bg-lp-100 py-12">
+    <div class="mx-auto max-w-6x1 px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div>
+          <h3 class="text-xl font-bold">Sign up for special offers</h3>
+          <p class="text-sm text-gray-700 mt-2">Get 10% off your first order and exclusive updates.</p>
+        </div>
+        <form class="flex w-full md:w-auto gap-2" onsubmit="event.preventDefault(); alert('Thanks — prototype newsletter sign-up');">
+          <input type="email" required placeholder="Your email" class="px-4 py-3 rounded-lg border w-full md:w-80 focus:ring-2 focus:ring-accent" />
+          <button class="px-4 py-3 bg-accent text-white rounded-lg">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Product detail pattern / modal example (non-functional static) -->
+  <div id="product-modal" aria-hidden="true" class="hidden fixed inset-0 z-50 bg-black/40 items-center justify-center p-4">
+    <div class="bg-white rounded-lg max-w-3xl w-full overflow-hidden">
+      <div class="grid grid-cols-1 md:grid-cols-2">
+        <div class="p-4">
+          <img src="https://images.unsplash.com/photo-1512427691650-6c5f0e6c43f0?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=detail" alt="Product detail" class="w-full h-80 object-cover rounded-lg" />
+        </div>
+        <div class="p-6">
+          <h3 class="text-2xl font-bold">Sample Product Title</h3>
+          <div class="mt-3 text-xl font-semibold">$49.00</div>
+          <p class="mt-4 text-gray-600">Short description and highlights of the product. Perfect as a gift, includes ribbon and customizable card.</p>
+          <div class="mt-6 flex gap-3">
+            <button class="px-4 py-2 bg-accent text-white rounded">Add to cart</button>
+            <button class="px-4 py-2 border rounded">View details</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- END OF CONTENT -->
+
+</body>
+</html>

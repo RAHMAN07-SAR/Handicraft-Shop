@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Redes Creation — Light Pink Giftshop Prototype</title>
+  <meta name="description" content="Redes Creation — curated gifts & handcrafted products. Light-pink themed prototype built with Tailwind CSS." />
+<!-- Tailwind CDN for quick prototype (replace with compiled Tailwind in production) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Tailwind extended theme for light-pink palette and animations
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'lp-50': '#FFF7F9',
+            'lp-100': '#FFEFF4',
+            'lp-200': '#FFD9E6',
+            'lp-300': '#FFC0D4',
+            'lp-500': '#FF86B0',
+            'lp-700': '#D94E80',
+            'accent': '#FF86B0'
+          },
+          keyframes: {
+            floaty: {
+              '0%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-8px)' },
+              '100%': { transform: 'translateY(0px)' }
+            },
+            fadeInUp: {
+              '0%': { opacity: 0, transform: 'translateY(18px)' },
+              '100%': { opacity: 1, transform: 'translateY(0)' }
+            },
+            slideInLeft: {
+              '0%': { opacity: 0, transform: 'translateX(-18px)' },
+              '100%': { opacity: 1, transform: 'translateX(0)' }
+            },
+            slideInRight: {
+              '0%': { opacity: 0, transform: 'translateX(18px)' },
+              '100%': { opacity: 1, transform: 'translateX(0)' }
+            },
+            pulseSoft: {
+              '0%': { transform: 'scale(1)' },
+              '50%': { transform: 'scale(1.02)' },
+              '100%': { transform: 'scale(1)' }
+            }
+          },
+          animation: {
+            floaty: 'floaty 4s ease-in-out infinite',
+            fadeInUp: 'fadeInUp 700ms ease-out both',
+            slideInLeft: 'slideInLeft 600ms ease-out both',
+            slideInRight: 'slideInRight 600ms ease-out both',
+            pulseSoft: 'pulseSoft 6s ease-in-out infinite'
+          },
+          boxShadow: {
+            'soft-xl': '0 14px 40px rgba(216, 78, 128, 0.06)'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @keyframes fadeIn {from{opacity:0;} to{opacity:1;}}
+    @keyframes slideUp {from{transform:translateY(40px);opacity:0;} to{transform:translateY(0);opacity:1;}}
+    @keyframes pulseGlow {0%,100%{box-shadow:0 0 0 rgba(0,0,0,0);} 50%{box-shadow:0 0 20px rgba(244,114,182,0.4);}}
+    .fade-in{animation:fadeIn 1s ease-in-out forwards;}
+    .slide-up{animation:slideUp 1s ease-in-out forwards;}
+    .pulse-glow{animation:pulseGlow 3s infinite;}
+  </style>
+</head>
+<body class="bg-pink-50 text-gray-800 font-sans">
+
+<!-- Skip link -->
+  <a class="sr-only focus:not-sr-only fixed left-4 top-4 bg-white px-3 py-2 rounded shadow" href="#main">Skip to content</a>
+
+  <!-- Top bar -->
+  <div class="w-full bg-white border-b">
+    <div class="mx-auto max-w-6x1 px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between py-3 text-sm text-gray-600">
+        <div class="flex items-center gap-6">
+          <div class="flex items-center gap-2">
+            <svg class="w-4 h-4 text-gray-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7-5 7 5-7 5-7-5z"></path></svg>
+            <span>46 Kingston Ave, Queensbury</span>
+          </div>
+          <div>Free shipping on orders over <strong>$99</strong></div>
+        </div>
+        <div class="flex items-center gap-6">
+          <div>support@redescreation.in</div>
+          <div>+91 96766 59153</div>
+          <a href="contact.html" class="text-lp-700">Contact</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header / Navigation -->
+  <header class="bg-white shadow sticky top-0 z-50">
+    <div class="mx-auto max-w-6x1 px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between py-4">
+        <div class="flex items-center gap-4">
+          <!-- Logo -->
+          <a href="index.html" class="flex items-center gap-3" aria-label="Gifymo home">
+            <img src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=80&auto=format&fit=crop&ixlib=rb-4.0.3&s=logo" alt="Gifymo logo" class="w-10 h-10 rounded-full border-2 border-lp-100 object-cover" />
+            <div>
+              <div class="text-xl font-extrabold leading-none">Gifymo</div>
+              <div class="text-xs text-gray-500 -mt-1">Gifts & Curations</div>
+            </div>
+          </a> 
+
+          <!-- Desktop nav -->
+          <nav class="hidden md:flex items-center gap-6" aria-label="Main navigation">
+            <a href="index.html" class="py-2 px-3 rounded hover:bg-lp-100">Home</a>
+            <a href="products.html" class="py-2 px-3 rounded hover:bg-lp-100">Products</a>
+            <a href="about.html" class="py-2 px-3 rounded bg-lp-100 text-lp-700 font-medium">About</a>
+            <a href="workshops.html" class="py-2 px-3 rounded hover:bg-lp-100">workshops</a>
+            <a href="blog.html" class="py-2 px-3 rounded hover:bg-lp-100">Blog</a>
+            <a href="contact.html" class="py-2 px-3 rounded hover:bg-lp-100">Contact</a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <div class="hidden md:block">
+            <label class="relative block">
+              <span class="sr-only">Search</span>
+              <input aria-label="Search" placeholder="Search..." class="border rounded-full px-4 py-2 text-sm w-64 focus:ring-2 focus:ring-accent focus:outline-none" />
+              <svg class="absolute right-3 top-3 w-4 h-4 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35"></path></svg>
+            </label>
+          </div>
+
+          <!-- Mobile menu button -->
+          <button id="mobile-toggle" aria-controls="mobile-menu" aria-expanded="false" class="md:hidden p-2 rounded border focus:ring-2 focus:ring-accent" title="Open menu">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile slide-out -->
+    <div id="mobile-menu" class="fixed inset-0 z-50 pointer-events-none">
+      <div id="mobile-backdrop" class="absolute inset-0 bg-black/30 opacity-0 transition-opacity"></div>
+      <aside class="absolute left-0 top-0 w-80 h-full bg-white p-6 transform -translate-x-full transition-transform shadow-lg" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <img src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=80&auto=format&fit=crop&ixlib=rb-4.0.3&s=logo" alt="Gifymo" class="w-10 h-10 rounded-full" />
+            <div class="font-bold">Gifymo</div>
+          </div>
+          <button id="mobile-close" aria-label="Close menu" class="p-2 rounded">✕</button>
+        </div>
+        <nav class="mt-8 flex flex-col gap-4">
+          <a href="index.html" class="py-2">Home</a>
+          <a href="products.html" class="py-2">Products</a>
+          <a href="about.html" class="py-2 font-medium text-lp-700">About</a>
+          <a href="workshops.html" class="py-2">workshop</a>
+          <a href="blog.html" class="py-2">Blog</a>
+          <a href="contact.html" class="py-2">Contact</a>
+        </nav>
+        <div class="mt-8 flex gap-3">
+          <a href="#" aria-label="facebook"><img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="facebook" class="w-6"></a>
+          <a href="#" aria-label="instagram"><img src="https://cdn-icons-png.flaticon.com/512/733/733558.png" alt="instagram" class="w-6"></a>
+          <a href="#" aria-label="twitter"><img src="https://cdn-icons-png.flaticon.com/512/733/733579.png" alt="twitter" class="w-6"></a>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+<!-- HERO -->
+<section class="bg-primary py-20 text-center">
+  <h1 class="text-5xl font-extrabold text-dark slide-up">Get In Touch</h1>
+  <p class="mt-4 text-lg text-gray-700 fade-in">We’d love to hear from you! Fill out the form or reach us via email, phone, or visit our office.</p>
+</section>
+
+<!-- CONTACT INFO -->
+<section class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 p-8">
+  <div class="bg-white p-6 rounded-2xl shadow hover:shadow-lg slide-up">
+    <img src="https://cdn-icons-png.flaticon.com/512/597/597177.png" class="w-12 mb-4">
+    <h3 class="font-bold text-xl">Phone</h3>
+    <p class="text-gray-700">+91 96766 59153</p>
+  </div>
+  <div class="bg-white p-6 rounded-2xl shadow hover:shadow-lg slide-up">
+    <img src="https://cdn-icons-png.flaticon.com/512/732/732200.png" class="w-12 mb-4">
+    <h3 class="font-bold text-xl">Email</h3>
+    <p class="text-gray-700">info@redescreation.in</p>
+  </div>
+  <div class="bg-white p-6 rounded-2xl shadow hover:shadow-lg slide-up">
+    <img src="https://cdn-icons-png.flaticon.com/512/854/854878.png" class="w-12 mb-4">
+    <h3 class="font-bold text-xl">Address</h3>
+    <p class="text-gray-700">Bangalore, India</p>
+  </div>
+</section>
+
+<!-- GOOGLE MAP EMBED -->
+<section class="max-w-6xl mx-auto p-4">
+  <iframe class="w-full h-96 rounded-2xl shadow-lg slide-up" loading="lazy"
+    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3888.903364373539!2d77.594562!3d12.971598!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae1670c55e5555%3A0x7e715e2d7d10f7d1!2sBengaluru%2C%20Karnataka!5e0!3m2!1sen!2sin!4v1610000000000"></iframe>
+</section>
+
+<!-- CONTACT FORM -->
+<section class="max-w-4xl mx-auto p-8 bg-white rounded-3xl shadow-lg my-12 slide-up">
+  <h2 class="text-3xl font-bold text-dark text-center mb-6">Send Us a Message</h2>
+  <form id="contact-form" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <input type="text" name="name" placeholder="Your Name" required class="p-3 border rounded-xl focus:ring-2 focus:ring-secondary">
+    <input type="email" name="email" placeholder="Your Email" required class="p-3 border rounded-xl focus:ring-2 focus:ring-secondary">
+    <input type="text" name="phone" placeholder="Your Phone" class="p-3 border rounded-xl focus:ring-2 focus:ring-secondary">
+    <input type="text" name="subject" placeholder="Subject" class="p-3 border rounded-xl focus:ring-2 focus:ring-secondary">
+    <textarea name="message" rows="5" placeholder="Your Message" required class="p-3 border rounded-xl focus:ring-2 focus:ring-secondary md:col-span-2"></textarea>
+    <button type="submit" class="bg-secondary text-white px-6 py-3 rounded-xl hover:bg-dark transition md:col-span-2 pulse-glow">Send Message</button>
+  </form>
+  <p id="form-response" class="mt-4 text-center text-green-600 hidden">Your message has been sent successfully!</p>
+</section>
+
+<!-- FAQ SECTION -->
+<section class="bg-pink-100 py-16">
+  <div class="max-w-4xl mx-auto">
+    <h2 class="text-3xl font-bold text-dark text-center mb-8">Frequently Asked Questions</h2>
+    <div class="space-y-4">
+      <details class="bg-white p-4 rounded-xl shadow">
+        <summary class="font-bold cursor-pointer">How long does shipping take?</summary>
+        <p class="mt-2 text-gray-600">We typically deliver within 3-5 business days within India.</p>
+      </details>
+      <details class="bg-white p-4 rounded-xl shadow">
+        <summary class="font-bold cursor-pointer">Can I customize my gift?</summary>
+        <p class="mt-2 text-gray-600">Yes! Many of our gifts can be personalized. Look for the customization option on product pages.</p>
+      </details>
+      <details class="bg-white p-4 rounded-xl shadow">
+        <summary class="font-bold cursor-pointer">Do you ship internationally?</summary>
+        <p class="mt-2 text-gray-600">Yes, we ship worldwide. International delivery times vary based on destination.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CALL TO ACTION -->
+<section class="bg-dark py-20 text-center text-white">
+  <h2 class="text-4xl font-bold mb-6">Stay Connected</h2>
+  <p class="mb-8 max-w-2xl mx-auto">Subscribe to our newsletter for updates on new products, offers, and more.</p>
+  <form class="flex flex-col md:flex-row items-center justify-center space-y-4 md:space-y-0 md:space-x-4">
+    <input type="email" placeholder="Enter your email" class="p-3 rounded-xl text-gray-800 w-72">
+    <button type="submit" class="bg-secondary px-6 py-3 rounded-xl hover:bg-pink-600 transition">Subscribe</button>
+  </form>
+</section>
+
+<!-- Footer -->
+<footer class="bg-white border-t mt-8">
+  <div class="mx-auto max-w-6x1 px-4 sm:px-6 lg:px-8 py-12 grid grid-cols-1 md:grid-cols-4 gap-6">
+    <div>
+      <h4 class="text-xl font-bold">Gifymo</h4>
+      <p class="text-sm text-gray-600 mt-2">Workshops, classes and creative experiences.</p>
+    </div>
+    <div>
+      <h4 class="font-semibold">Explore</h4>
+      <ul class="mt-2 text-sm text-gray-600 space-y-2">
+        <li><a href="products.html" class="hover:underline">Products</a></li>
+        <li><a href="blog.html" class="hover:underline">Blog</a></li>
+        <li><a href="about.html" class="hover:underline">About</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="font-semibold">Support</h4>
+      <ul class="mt-2 text-sm text-gray-600 space-y-2">
+        <li><a href="contact.html" class="hover:underline">Contact</a></li>
+        <li><a href="#faq" class="hover:underline">FAQs</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="font-semibold">Contact</h4>
+      <p class="text-sm text-gray-600 mt-2">info@redescreation.in</p>
+      <p class="text-sm text-gray-600">+91 96766 59153</p>
+      <div class="flex gap-3 mt-4">
+        <a href="#" aria-label="facebook"><img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" class="w-6"></a>
+        <a href="#" aria-label="instagram"><img src="https://cdn-icons-png.flaticon.com/512/733/733558.png" class="w-6"></a>
+        <a href="#" aria-label="twitter"><img src="https://cdn-icons-png.flaticon.com/512/733/733579.png" class="w-6"></a>
+      </div>
+    </div> 
+  </div>
+  <div class="border-t py-4">
+    <div class="mx-auto max-w-6x1 px-4 sm:px-6 lg:px-8 text-sm text-gray-600 flex items-center justify-between">
+      <div>© <span id="year"></span> Redes Creation (Gifymo). All rights reserved.</div>
+      <div>Designed for workshop experiences • Built with Tailwind</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+    // Mobile menu toggle
+    const mobileToggle = document.getElementById('mobile-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileBackdrop = document.getElementById('mobile-backdrop');
+    const mobileClose = document.getElementById('mobile-close');
+
+    function openMobile() {
+      mobileMenu.querySelector('aside').classList.remove('-translate-x-full');
+      mobileMenu.querySelector('aside').setAttribute('aria-hidden', 'false');
+      mobileBackdrop.classList.add('opacity-100');
+      mobileBackdrop.style.pointerEvents = 'auto';
+      mobileToggle.setAttribute('aria-expanded', 'true');
+    }
+    function closeMobile() {
+      mobileMenu.querySelector('aside').classList.add('-translate-x-full');
+      mobileMenu.querySelector('aside').setAttribute('aria-hidden', 'true');
+      mobileBackdrop.classList.remove('opacity-100');
+      mobileBackdrop.style.pointerEvents = 'none';
+      mobileToggle.setAttribute('aria-expanded', 'false');
+    }
+
+    mobileToggle.addEventListener('click', openMobile);
+    mobileClose.addEventListener('click', closeMobile);
+    mobileBackdrop.addEventListener('click', closeMobile);
+
+  // Contact form submission simulation
+  const contactForm = document.getElementById('contact-form');
+  const responseMsg = document.getElementById('form-response');
+  contactForm.addEventListener('submit',(e)=>{
+    e.preventDefault();
+    responseMsg.classList.remove('hidden');
+    contactForm.reset();
+  });
+</script>
+
+</body>
+</html>
